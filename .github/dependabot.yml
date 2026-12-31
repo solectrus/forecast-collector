@@ -28,6 +28,11 @@ updates:
         patterns:
           - 'rubocop'
           - 'rubocop-*'
+      # rspec-core, -expectations, -mocks and -support release together
+      rspec:
+        patterns:
+          - 'rspec'
+          - 'rspec-*'
 
   - package-ecosystem: 'github-actions'
     directory: '/'
