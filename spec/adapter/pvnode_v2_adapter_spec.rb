@@ -36,6 +36,7 @@ describe PvnodeV2Adapter do
               expect(value).to have_key(:humidity)
               expect(value[:humidity]).to be_a(Numeric)
               expect(value).to have_key(:weather_code)
+              expect(value[:snow_water_equivalent]).to be_a(Float)
             end
           end
         end
@@ -477,12 +478,15 @@ describe PvnodeV2Adapter do
       expect(data.values.first).to eq(watt: 100)
     end
 
-    it 'rounds power to whole watts and weather metrics to one decimal' do
+    it 'rounds each field to its number of decimals' do
       data = parse(
         '2026-07-15T12:00:00Z',
         'pv_power' => 1234.6, 'temp' => 21.37, 'relative_humidity' => 38.96,
+        'snow_water_equivalent' => 0.126,
       )
-      expect(data.values.first).to eq(watt: 1235, temp: 21.4, humidity: 39.0)
+      expect(data.values.first).to eq(
+        watt: 1235, temp: 21.4, humidity: 39.0, snow_water_equivalent: 0.13,
+      )
     end
 
     it 'rounds the band to whole watts' do

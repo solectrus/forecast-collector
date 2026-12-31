@@ -30,8 +30,8 @@ class PvnodeV2Adapter < BaseAdapter # rubocop:disable Metrics/ClassLength
   # Field groups of a forecast request, sent as a repeatable `include`
   # parameter. `default` carries pv_power (W), the reason for the request, so
   # the collector never drops it. On top of it come pv_power_clearsky (W) from
-  # `clearsky` and temp (°C), relative_humidity (%) and weather_code from
-  # `weather`.
+  # `clearsky` and temp (°C), relative_humidity (%), weather_code and
+  # snow_water_equivalent (mm) from `weather`.
   BASE_GROUP = 'default'.freeze
   OPTIONAL_GROUPS = %w[clearsky weather].freeze
 
@@ -53,6 +53,7 @@ class PvnodeV2Adapter < BaseAdapter # rubocop:disable Metrics/ClassLength
     temp: ['temp', 1],
     humidity: ['relative_humidity', 1],
     weather_code: ['weather_code', 0],
+    snow_water_equivalent: ['snow_water_equivalent', 2],
   }.freeze
 
   # The satellite data of a response is about 20-25 minutes old. The values of
