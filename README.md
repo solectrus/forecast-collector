@@ -62,4 +62,4 @@ https://github.com/solectrus/hosting
 
 ## License
 
-Copyright (c) 2020-2026 Georg Ledermann, released under the MIT License
+Copyright (c) 2020-2027 Georg Ledermann, released under the MIT License
