@@ -19,6 +19,15 @@ class ForecastSolarAdapter < BaseAdapter
     response_data.dig('result', 'watts').transform_keys(&:to_i)
   end
 
+  # A failed request explains itself in the body:
+  #   { "message": { "code": 601, "type": "error", "text": "No PVGIS database available for ..." } }
+  # A response of a proxy carries no such JSON.
+  def error_detail(http_response)
+    JSON.parse(http_response.body).dig('message', 'text')
+  rescue StandardError
+    nil
+  end
+
   def provider_name
     'Forecast.Solar'
   end

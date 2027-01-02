@@ -34,7 +34,28 @@ describe ForecastSolarAdapter do
         end
 
         expect(stderr).to be_empty
-        expect(stdout).to include('Too Many Requests')
+        expect(stdout).to include('HTTP 429 Too Many Requests - Rate limit for API calls reached.')
+      end
+
+      it 'logs the reason from the response body' do
+        stub_request(:get, /api\.forecast\.solar/).to_return(
+          status: [422, 'Unprocessable Entity'],
+          body: { message: { code: 601, text: 'No PVGIS database available for 51, 7' } }.to_json,
+        )
+
+        stdout, = capture_output { expect(forecast.fetch_data).to be_nil }
+
+        expect(stdout).to include('Error HTTP 422 Unprocessable Entity - No PVGIS database available for 51, 7')
+      end
+
+      it 'logs the status alone if the body is not JSON' do
+        stub_request(:get, /api\.forecast\.solar/).to_return(
+          status: [502, 'Bad Gateway'], body: '<html></html>',
+        )
+
+        stdout, = capture_output { expect(forecast.fetch_data).to be_nil }
+
+        expect(stdout).to end_with("Error HTTP 502 Bad Gateway\n")
       end
     end
   end

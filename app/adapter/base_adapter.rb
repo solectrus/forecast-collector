@@ -114,9 +114,13 @@ class BaseAdapter
     else
       # Raise a clear, self-contained error. It is caught and logged per request
       # in #fetch_data, so a failing request never aborts the collector loop.
-      raise "HTTP #{http_response.code} #{http_response.message}"
+      raise ["HTTP #{http_response.code} #{http_response.message}", error_detail(http_response)].compact.join(' - ')
     end
   end
+
+  # Returns the reason the provider gives for a failed request, nil if unknown.
+  # Can be overridden by subclasses whose API explains errors in the body.
+  def error_detail(_http_response) = nil
 
   # Step 3: Extracts forecast data from parsed response into standard format.
   # Must be implemented by subclasses to handle their specific response structure.
